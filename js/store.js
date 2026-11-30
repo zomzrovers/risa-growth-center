@@ -21,7 +21,7 @@
     { bet_id: 'B4', bet: 'Show-up Engine', metric: 'Show-up lift vs 10% holdout (pts)', better: 'higher', scale_at: 5, stop_at: 0, owner: 'Dev Malhotra', review: '2027-02-08', readings: [] },
     { bet_id: 'B5', bet: 'Pay-per-attendee creators', metric: 'Cost per registration (₹)', better: 'lower', scale_at: 120, stop_at: 180, owner: 'Nisha Rao', review: '2027-01-19', readings: [] }
   ];
-  const DEFAULT_SETTINGS = { assumed_show_rate: 0.72, assumed_walkin_share: 0.05, runrate_days: 14, diminishing_returns: 0.5, ai_mode: 'auto', gemini_key: '', gemini_model: 'gemini-2.5-flash' };
+  const DEFAULT_SETTINGS = { assumed_show_rate: 0.72, assumed_walkin_share: 0.05, runrate_days: 14, diminishing_returns: 0.5, ai_mode: 'auto', gemini_key: '', gemini_model: 'gemini-3.8-flash' };
 
   const S = { state: null, ix: null, listeners: [], storage: 'memory', saving: null };
   window.Store = S;

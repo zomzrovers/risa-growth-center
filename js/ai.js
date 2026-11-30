@@ -142,7 +142,7 @@ CURRENT CONTEXT:
       if (!r.ok || !j) throw new Error((j && j.error) || ('server returned HTTP ' + r.status + ': ' + raw.replace(/\s+/g, ' ').slice(0, 160)));
       return j;
     }
-    const models = [st.gemini_model, 'gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-2.5-flash-lite'].filter((m, i, a) => m && a.indexOf(m) === i);
+    const models = [st.gemini_model, 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash'].filter((m, i, a) => m && a.indexOf(m) === i);
     let last;
     for (const m of models) {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': st.gemini_key }, body: JSON.stringify(body) });

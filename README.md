@@ -188,7 +188,7 @@ Thresholds for each bet are on slide 3. Those that can be computed from data are
 * **Honesty rules:** evidence vs assumption labelling, sample-size and pre-event caveats, and a plain "the data can't answer this" for things like demographics, unique reach, causal uplift or no-show reasons.
 * **Transparency:** each answer shows chips for the tools it called and their arguments.
 * **Follow-ups:** the full multi-turn history (including tool calls) is kept, so "what about only ₹10k?" works.
-* **Providers:** (1) **Gemini** via the included Vercel serverless proxy `api/chat.js` (key stays on the server; default `gemini-2.5-flash`, override with `GEMINI_MODEL`, with per-call timeouts and fallbacks), (2) Gemini with a user-pasted key (stored only in that browser), (3) **Claude** automatically when the page runs as a Claude artifact. The dashboard and task tool work fully without any AI provider.
+* **Providers:** (1) **Gemini** via the included Vercel serverless proxy `api/chat.js` (key stays on the server; default `gemini-3.8-flash` (Gemini 2.5 is closed to new API users), override with `GEMINI_MODEL`, with per-call timeouts and fallbacks), (2) Gemini with a user-pasted key (stored only in that browser), (3) **Claude** automatically when the page runs as a Claude artifact. The dashboard and task tool work fully without any AI provider.
 
 ### Suggested evaluation workflow (about 5 minutes)
 
@@ -211,7 +211,7 @@ The app is static HTML/CSS/JS with no build step, plus one optional serverless f
 **Deploy with the AI copilot on Vercel (recommended, free):**
 1. Get a free Gemini API key at https://aistudio.google.com/apikey
 2. Push this folder to a GitHub repo, then on vercel.com: *Add New → Project → Import* the repo → Framework preset **Other** → Deploy.
-3. Project → *Settings → Environment Variables*: `GEMINI_API_KEY = <key>` (optional: `GEMINI_MODEL`, default `gemini-2.5-flash`) → *Redeploy*.
+3. Project → *Settings → Environment Variables*: `GEMINI_API_KEY = <key>` (optional: `GEMINI_MODEL`, default `gemini-3.8-flash`) → *Redeploy*.
 4. Open the URL. The copilot header should read "Model: Gemini (…, server key)". To check the key and model, open `/api/chat?ping=1`: it reports the model list status and a test call with timings.
    CLI alternative: `npm i -g vercel && vercel --prod`, then `vercel env add GEMINI_API_KEY`.
 
