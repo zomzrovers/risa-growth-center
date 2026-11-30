@@ -3,7 +3,9 @@
 **Candidate:** Aryavart | aryavart23@iitk.ac.in
 **Challenge chosen:** A, Attendee Growth (maximise people who actually attend)
 **City:** Delhi
-**Deliverables:** `RISA_Growth_APM_Aryavart.pdf` (3 slides), this Growth Center web app (dashboard, campaign and task manager, embedded AI copilot), this README
+**Live app:** https://risa-growth-center-khaki-ten.vercel.app
+**Code:** https://github.com/zomzrovers/risa-growth-center
+**Deliverables:** `RISA_Growth_APM_Aryavart.pdf` (3 slides), the Growth Center web app above (dashboard, campaign and task manager, embedded AI copilot), this README
 
 ---
 
@@ -229,6 +231,7 @@ The app is static HTML/CSS/JS with no build step, plus one optional serverless f
 * **Time-travel / no leakage:** pre-event snapshots show 0 visitors and use the target version effective on that date. Status counts change with the date.
 * **Edits → analytics:** adding a ₹50,000 Paid Social day changes campaign spend, ₹/visitor, totals and projections instantly (automated test).
 * **Persistence:** tasks created via the copilot survive a reload (IndexedDB). Reset restores the source.
+* **Copilot, live:** on the deployed app, "Which campaign should we cut, and where should that money go?" was answered by `gemini-3.6-flash` in about 15 s using `get_recommendations`, `get_campaign_metrics`, `simulate_budget_shift` and `calculate`. It recommended cutting Creator Partners (₹337 per visitor) and moving money to Student Referrals and College Partnerships, and proposed a campaign status change that waited for Confirm.
 * **Copilot plumbing:** an automated browser test with a scripted Gemini endpoint covers multi-turn tool calls (campaign metrics, a grouped `query_records`), the `propose_task` card, confirm, the task appearing with source "copilot", and the audit-log entry. Gemini schema constraints are handled (no empty object schemas, thought signatures preserved by echoing model content).
 * **UI:** headless Chrome screenshots of every view, with no JS errors.
 
@@ -238,7 +241,7 @@ Python 3 + pandas (analysis), Node.js (engine tests, backtest), Playwright + Chr
 
 ## 11. Known limitations (honest list)
 
-* **Live LLM answers were not exercised in this build environment** (no outbound model access). The tool loop, confirmations and persistence were verified with a scripted model. Answer quality depends on the model chosen; Gemini 3.x Flash or Claude is recommended.
+* Copilot answer quality depends on the model. The live deployment uses `gemini-3.6-flash` (about 1 s per call; a typical answer makes 3–6 tool calls, so it takes 10–20 s). Some Gemini models time out on some keys, so the server probes and skips them automatically.
 * Persistence is **per browser** (IndexedDB). A shared team database (e.g. Supabase) is the next step. Export/import JSON is provided for hand-off.
 * Per-campaign **plan budgets are simulated** (the source only has a total budget) and are labelled as such everywhere, including in copilot tool outputs.
 * Pre-event projections use a simple run-rate plus an assumed show-up rate. They under-react to step-changes such as the March club surge.
