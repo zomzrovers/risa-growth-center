@@ -125,7 +125,7 @@ CURRENT CONTEXT:
       if (st.ai_mode === 'claude') return null;
     }
     if (st.ai_mode === 'auto' || st.ai_mode === 'proxy') {
-      try { const r = await fetch('api/chat', { method: 'GET' }); if (r.ok) { const j = await r.json(); if (j.configured) return { kind: 'gemini-proxy', label: 'Gemini (' + (j.model || st.gemini_model) + ', server key)', model: j.model }; } } catch (e) { /* no proxy */ }
+      try { const r = await fetch('api/chat', { method: 'GET' }); if (r.ok) { const j = await r.json(); if (j.configured) return { kind: 'gemini-proxy', label: 'Gemini (' + j.model + ', server key)', model: j.model }; } } catch (e) { /* no proxy */ }
       if (st.ai_mode === 'proxy') return null;
     }
     if (st.gemini_key) return { kind: 'gemini-direct', label: 'Gemini (' + st.gemini_model + ', your key)' };
@@ -137,10 +137,12 @@ CURRENT CONTEXT:
   async function callGemini(body) {
     const st = S().state.settings;
     if (A.provider.kind === 'gemini-proxy') {
-      const r = await fetch('api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ model: st.gemini_model }, body)) });
-      const j = await r.json(); if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j;
+      const r = await fetch('api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const raw = await r.text(); let j = null; try { j = JSON.parse(raw); } catch (e) { /* non-JSON platform error */ }
+      if (!r.ok || !j) throw new Error((j && j.error) || ('server returned HTTP ' + r.status + ': ' + raw.replace(/\s+/g, ' ').slice(0, 160)));
+      return j;
     }
-    const models = [st.gemini_model, 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash'].filter((m, i, a) => m && a.indexOf(m) === i);
+    const models = [st.gemini_model, 'gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-2.5-flash-lite'].filter((m, i, a) => m && a.indexOf(m) === i);
     let last;
     for (const m of models) {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': st.gemini_key }, body: JSON.stringify(body) });
