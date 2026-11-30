@@ -3,7 +3,7 @@
 // Env: GEMINI_API_KEY (required), GEMINI_MODEL (optional: tried first).
 // GET /api/chat           -> { configured, model }
 // GET /api/chat?ping=1    -> probes every candidate model in parallel with timings (no secrets returned)
-const CANDIDATES = ['gemini-3.5-flash', 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-3.7-flash', 'gemini-3.8-flash', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-flash-lite-latest'];
+const CANDIDATES = ['gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-3.7-flash'];
 const BASE = 'https://generativelanguage.googleapis.com/v1beta';
 const hits = new Map(); // naive per-instance rate limit
 const bad = new Map();  // model -> time it last timed out / failed (skipped for 10 min on this instance)
@@ -18,7 +18,7 @@ async function timedFetch(url, opts, ms) {
 const call = (key, m, payload, ms) => timedFetch(`${BASE}/models/${m}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(payload) }, ms);
 function order() {
   const env = process.env.GEMINI_MODEL;
-  const list = [lastGood, env, ...CANDIDATES].filter((m, i, a) => m && a.indexOf(m) === i);
+  const list = [env, lastGood, ...CANDIDATES].filter((m, i, a) => m && a.indexOf(m) === i);
   const now = Date.now();
   const fresh = list.filter(m => !(bad.has(m) && now - bad.get(m) < 600000));
   return fresh.length ? fresh : list;
@@ -32,7 +32,7 @@ module.exports = async function handler(req, res) {
     const models = [process.env.GEMINI_MODEL, ...CANDIDATES].filter((m, i, a) => m && a.indexOf(m) === i);
     const results = await Promise.all(models.map(async m => {
       const r = await call(key, m, { contents: [{ role: 'user', parts: [{ text: 'Reply with: ok' }] }] }, 15000);
-      if (r.ok) { if (!lastGood) lastGood = m; } else bad.set(m, Date.now());
+      if (!r.ok) bad.set(m, Date.now());
       return { model: m, status: r.status, ms: r.ms, error: r.ok ? null : (r.json.error && r.json.error.message || '').slice(0, 160) };
     }));
     results.sort((a, b) => (a.status === 200 ? 0 : 1) - (b.status === 200 ? 0 : 1) || a.ms - b.ms);
