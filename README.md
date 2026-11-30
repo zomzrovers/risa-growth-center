@@ -1,11 +1,11 @@
 # CampusFest Growth Center: attendee growth strategy + command center
 
-**Candidate:** Aryavart | aryavart23@iitk.ac.in
-**Challenge chosen:** A, Attendee Growth (maximise people who actually attend)
-**City:** Delhi
-**Live app:** https://risa-growth-center-khaki-ten.vercel.app
-**Code:** https://github.com/zomzrovers/risa-growth-center
-**Deliverables:** `RISA_Growth_APM_Aryavart.pdf` (3 slides), the Growth Center web app above (dashboard, campaign and task manager, embedded AI copilot), this README
+- **Candidate:** Aryavart | aryavart23@iitk.ac.in
+- **Challenge chosen:** A, Attendee Growth (maximise people who actually attend)
+- **City:** Delhi
+- **Live app:** https://risa-growth-center-khaki-ten.vercel.app
+- **Code:** https://github.com/zomzrovers/risa-growth-center
+- **Deliverables:** `RISA_Growth_APM_Aryavart.pdf` (3 slides), the Growth Center web app above (dashboard, campaign and task manager, embedded AI copilot), this README
 
 ---
 
